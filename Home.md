@@ -1,13 +1,11 @@
-## Building ##
-- The add-in DLL is AnyCPU
+## Dear users ##
+Only the first Wiimote is utilised if multiple are connected.
 
-## Debugging ##
-- The Visual Studio project is set up to launch PowerPoint for debugging (hit F5)
-- Adjust the path to POWERPNT.exe for your installed version
-- To COM register dll, either (1) Tick Register for COM interop in Project Settings > Compile (must always run VS as admin)
-- or (2) Build DLL then run "register <your arch>.bat" in debug-tools directory (first time only)
+## Dev notes ##
+Check out the README's in the [Installer](https://github.com/navhaxs/wiimote-presenter-powerpoint/tree/master/AddinInstaller) and [debug-tools](https://github.com/navhaxs/wiimote-presenter-powerpoint/tree/master/debug-tools) subfolders.
 
-## Building the installer ##
-- Requires WiX toolset to be installed to build the MSI
-- Separate x64/x86 build configurations due to WOW64 registry paths for both COM registration, and path to PowerPoint's registry
-- ICE80 is suppressed, until the x64 installer is fixed to install to "Program Files" instead of "Program Files (x86)"
+- WiX error ICE80 is known when building the x64 installer
+
+Often when office add-ins crash, they bring down the whole app (e.g. PowerPoint) with it. In order to increase the stability of the Addin:
+- I have tried to handle the heaps of errors that the PowerPoint COM API throws by wrapping calls in try catch statements
+- Handling sudden Wiimote disconnects + bluetooth switched off with the patches from https://wiimotelib.codeplex.com/workitem/7980
